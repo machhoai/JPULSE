@@ -10,7 +10,7 @@ import { posManagementApi, type PosReceiptSettingsPayload } from "@/api/posManag
 import { PosReceiptPaperSection, PosReceiptQrSection, PosReceiptThemeSection } from "./PosReceiptAppearanceSections";
 import { PosReceiptBrandSection } from "./PosReceiptBrandSection";
 import { PosReceiptAdvancedSection, PosReceiptFontWeightSection } from "./PosReceiptContentSections";
-import { createDefaultPosReceiptSettings } from "./posReceiptDefaults";
+import { createDefaultPosReceiptSettings, DEFAULT_CHRISTMAS_MESSAGE } from "./posReceiptDefaults";
 import { PosReceiptPreview } from "./PosReceiptPreview";
 import { usePosManagementCopy } from "./usePosManagementCopy";
 import { usePosReceiptEditorCopy } from "./usePosReceiptEditorCopy";
@@ -24,7 +24,10 @@ const toPayload = (settings: PosReceiptSettings): PosReceiptSettingsPayload => {
         logo_content_url: _logoContentUrl,
         ...payload
     } = settings;
-    return payload;
+    return {
+        ...payload,
+        theme_messages: { CHRISTMAS: DEFAULT_CHRISTMAS_MESSAGE, ...payload.theme_messages },
+    };
 };
 
 export function PosSettingsPanel({ warehouseId, storeName, settings, canManage, onChanged }: {

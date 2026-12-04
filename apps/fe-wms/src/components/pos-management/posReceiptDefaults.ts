@@ -1,5 +1,7 @@
 import type { PosReceiptSettingsPayload } from "@/api/posManagementApi";
 
+export const DEFAULT_CHRISTMAS_MESSAGE = "Chúc mừng Giáng sinh!";
+
 export const createDefaultPosReceiptSettings = (
   storeName: string,
 ): PosReceiptSettingsPayload => ({
@@ -9,6 +11,7 @@ export const createDefaultPosReceiptSettings = (
     CLASSIC: "",
     NATIONAL_DAY: "Chúc mừng ngày Quốc khánh 2/9",
     TET: "Chúc mừng năm mới – An khang thịnh vượng",
+    CHRISTMAS: DEFAULT_CHRISTMAS_MESSAGE,
   },
   theme_message_font_size_pt: 10,
   store_name: storeName || "JOY POS",

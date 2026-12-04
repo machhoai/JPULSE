@@ -5,6 +5,9 @@ import { QRCodeSVG } from "qrcode.react";
 import type { PosReceiptSettingsPayload } from "@/api/posManagementApi";
 
 import { usePosReceiptEditorCopy } from "./usePosReceiptEditorCopy";
+import { DEFAULT_CHRISTMAS_MESSAGE } from "./posReceiptDefaults";
+
+const CHRISTMAS_ASSET_PATH = "/assets/receipt/christmas";
 
 const weightClass = (weight: number) => weight >= 800 ? "font-extrabold" : weight >= 700 ? "font-bold" : weight >= 600 ? "font-semibold" : weight >= 500 ? "font-medium" : "font-normal";
 const fontSizeClass = (size: number) => {
@@ -153,10 +156,14 @@ function ThemeDecoration({
 }
 
 export function PosReceiptPreview({ form }: { form: PosReceiptSettingsPayload }) {
-  const { copy } = usePosReceiptEditorCopy();
+  const { copy, lang } = usePosReceiptEditorCopy();
   const weights = form.font_weights;
   const compact = form.paper_size === "POS58";
-  const themeMessage = form.theme_messages[form.theme]?.trim();
+  const isChristmas = form.theme === "CHRISTMAS";
+  const savedThemeMessage = form.theme_messages[form.theme]?.trim();
+  const themeMessage = isChristmas && lang === "zh" && savedThemeMessage === DEFAULT_CHRISTMAS_MESSAGE
+    ? "圣诞快乐！"
+    : savedThemeMessage;
   const paperClass = form.paper_size === "POS58" ? "w-[58mm] p-[3mm] text-[10px]" : form.paper_size === "POS82" ? "w-[82mm] p-[4mm] text-[11.5px]" : "w-[80mm] p-[4mm] text-[11.5px]";
   const logoContrastClass = form.logo_contrast_percent >= 175 ? "contrast-200" : form.logo_contrast_percent >= 135 ? "contrast-150" : form.logo_contrast_percent >= 110 ? "contrast-125" : "contrast-100";
   const qrPixels = Math.round(Math.min(form.invoice_qr_size_mm, compact ? 50 : 60) * 3);
@@ -168,7 +175,11 @@ export function PosReceiptPreview({ form }: { form: PosReceiptSettingsPayload })
         <p className="text-[11px] text-slate-500">{form.paper_size.replace("POS", "")} mm · {copy.monochrome}</p>
       </div>
       <div className="overflow-x-auto rounded-xl bg-[#d8d6d1] p-4 shadow-inner">
-        <article className={`mx-auto min-h-40 bg-white font-sans leading-[1.35] text-black shadow-xl ${paperClass}`}>
+        <article className={`mx-auto min-h-40 bg-white font-sans leading-[1.35] text-black shadow-xl ${paperClass} ${isChristmas ? "relative isolate" : ""}`}>
+          {isChristmas && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`${CHRISTMAS_ASSET_PATH}/decorations.svg`} alt="" className="pointer-events-none absolute inset-0 -z-10 size-full" />
+          )}
           <header className="text-center">
             {form.show_logo && form.logo_data_url && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -223,8 +234,12 @@ export function PosReceiptPreview({ form }: { form: PosReceiptSettingsPayload })
               </section>
             )}
             {form.show_contact && form.after_sales_text && <div className={`border-t border-dashed border-black pt-3 ${weightClass(weights.footer)}`}>{form.after_sales_text}</div>}
+            {isChristmas && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`${CHRISTMAS_ASSET_PATH}/bd-buffy-rice-trim-the-tree.svg`} alt="" className="mx-auto mt-3 block size-[30mm] object-contain grayscale contrast-130" />
+            )}
             {form.footer_message && <div className={`mt-2 ${weightClass(weights.footer)}`}>{form.footer_message}</div>}
-            <div><ThemeDecoration theme={form.theme} weight={weights.decoration} compact={compact} placement="bottom" /></div>
+            {!isChristmas && <div><ThemeDecoration theme={form.theme} weight={weights.decoration} compact={compact} placement="bottom" /></div>}
           </footer>
         </article>
       </div>

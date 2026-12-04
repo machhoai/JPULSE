@@ -23,7 +23,7 @@ const receiptLogoDataUrl = z
 
 export const posReceiptSettingsSchema = z.object({
   paper_size: z.enum(["POS58", "POS80", "POS82"]),
-  theme: z.enum(["CLASSIC", "NATIONAL_DAY", "TET"]),
+  theme: z.enum(["CLASSIC", "NATIONAL_DAY", "TET", "CHRISTMAS"]),
   theme_messages: z.record(z.string(), z.string().max(300)),
   theme_message_font_size_pt: z.number().min(6).max(24),
   store_name: z.string().trim().min(1).max(120),

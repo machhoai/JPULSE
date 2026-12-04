@@ -40,7 +40,7 @@ export function PosReceiptThemeSection({ form, update }: { form: PosReceiptSetti
   const activeTheme = RECEIPT_THEMES.find((theme) => theme.id === form.theme) ?? RECEIPT_THEMES[0];
   return (
     <ReceiptSection title={copy.themeTitle} description={copy.themeDescription}>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2">
         {RECEIPT_THEMES.map((theme) => (
           <button key={theme.id} type="button" onClick={() => update("theme", theme.id)} className={`rounded-xl border p-3 text-left transition-colors ${form.theme === theme.id ? "border-amber-500 bg-amber-50" : "border-slate-200 hover:border-amber-200"}`}>
             <span className="block text-sm font-bold text-slate-900">{lang === "zh" ? theme.zh : theme.vi}</span>

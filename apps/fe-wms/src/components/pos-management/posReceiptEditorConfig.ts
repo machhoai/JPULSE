@@ -12,6 +12,7 @@ export const RECEIPT_THEMES = [
   { id: "CLASSIC", vi: "Mặc định", zh: "默认", viDescription: "Sạch, rõ và tiết kiệm giấy", zhDescription: "清晰简洁，节省纸张" },
   { id: "NATIONAL_DAY", vi: "Quốc khánh 2/9", zh: "越南国庆", viDescription: "Ngôi sao và khung đôi đơn sắc", zhDescription: "单色星形与双线边框" },
   { id: "TET", vi: "Tết", zh: "春节", viDescription: "Hoa văn hình thoi tối giản", zhDescription: "简洁菱形节日纹样" },
+  { id: "CHRISTMAS", vi: "Giáng sinh", zh: "圣诞节", viDescription: "Họa tiết xám nhạt và hình B.Duck cuối biên lai", zhDescription: "浅灰色圣诞图案，底部印有 B.Duck 插图" },
 ] as const;
 
 export const RECEIPT_FONT_WEIGHT_OPTIONS = [
