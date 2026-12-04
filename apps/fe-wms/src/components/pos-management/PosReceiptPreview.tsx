@@ -7,7 +7,7 @@ import type { PosReceiptSettingsPayload } from "@/api/posManagementApi";
 import { usePosReceiptEditorCopy } from "./usePosReceiptEditorCopy";
 import { DEFAULT_CHRISTMAS_MESSAGE } from "./posReceiptDefaults";
 
-const CHRISTMAS_ASSET_PATH = "/assets/receipt/christmas";
+const CHRISTMAS_ASSET_PATH = "/jpos/assets/receipt/christmas";
 
 const weightClass = (weight: number) => weight >= 800 ? "font-extrabold" : weight >= 700 ? "font-bold" : weight >= 600 ? "font-semibold" : weight >= 500 ? "font-medium" : "font-normal";
 const fontSizeClass = (size: number) => {
